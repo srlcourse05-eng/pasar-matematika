@@ -90,3 +90,35 @@ html.ukur body{height:auto}html.ukur #app{flex:none}
  .isi .opsi{grid-template-columns:1fr 1fr;width:100%}}
 @media(orientation:portrait){.isi .rak{display:grid;grid-template-columns:repeat(3,1fr)}.isi .barang{min-width:0;font-size:.85rem}.isi .barang .art{width:3.2rem;height:3.2rem}.isi .art.lebar{width:3.8rem;height:2.2rem}
  .kasir .layar{font-size:.9rem}.daftar{font-size:1rem}}
+/* Pasar Pintar: posisi tokoh dan meja tetap */
+html.pasar #app{flex:1 1 0;min-height:0}
+html.pasar .pp{min-height:0}html.pasar .pp-atas,html.pasar .mode{flex:none}
+html.pasar .pp-isi{flex:1;min-height:0}
+html.pasar .pp-isi>div:first-child{flex:none;height:19rem;justify-content:flex-end;min-width:0}
+html.pasar .adegan{flex:none;height:8.5rem;justify-content:center}
+html.pasar .adegan .tokoh{flex:none;width:7.4rem;height:8rem}
+html.pasar .balon{flex:0 0 13rem;box-sizing:border-box;font-size:1.05rem}
+html.pasar .kasir,html.pasar .etalase{flex:none;height:10rem;align-items:center;overflow:hidden}
+html.pasar .etalase{align-items:stretch}html.pasar .daftar{font-size:1rem;width:13rem;line-height:1.35}html.pasar .daftar .art{width:1.7rem;height:1.7rem}
+html.pasar .layar{width:9rem;box-sizing:border-box}
+html.pasar #app .meja{flex:1;min-height:0;min-width:0;justify-content:center;overflow:auto}
+.muat{width:100%}.muat p{margin:.3rem 0}
+@media(orientation:landscape){
+ html.pasar .pp-isi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ html.pasar .pp-isi>div:first-child{height:100%}
+ html.pasar .adegan{height:13rem}html.pasar .adegan .tokoh{width:11rem;height:12rem}html.pasar .balon{flex-basis:15rem;font-size:1.2rem}
+ html.pasar .kasir,html.pasar .etalase{height:11.5rem}html.pasar .daftar{font-size:1.15rem;width:15rem}html.pasar .layar{width:11rem}}
+@media(orientation:landscape){html.pasar .pp-isi{align-items:stretch}}
+html.pasar .meja [data-uang]{min-width:0;padding:.15rem}html.pasar .meja .baris:has([data-uang]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}
+html.pasar .meja [data-uang] .art{width:100%;max-width:3.4rem;height:1.7rem}html.pasar .meja .zona{min-height:3rem;padding:.2rem}
+html.pasar .meja .baris>.art{height:2rem}
+@media(orientation:portrait){
+ html.pasar .papan{font-size:1.15rem}html.pasar .papan small{font-size:.65rem;display:inline-block;padding:0 .4rem;margin-left:.3rem}
+ html.pasar #app #pp-rumah{width:2.4rem;height:2.4rem}html.pasar .mode{font-size:.85rem;padding:0 .8rem}
+ html.pasar .pp-isi>div:first-child{height:13rem;gap:.2rem}
+ html.pasar .adegan{height:5.6rem}html.pasar .adegan .tokoh{width:5.1rem;height:5.5rem}html.pasar .balon{font-size:.9rem;padding:.2rem .6rem}
+ html.pasar .kasir,html.pasar .etalase{height:7.2rem;padding:.3rem}html.pasar .daftar{font-size:.85rem}html.pasar .daftar .art{width:1.2rem;height:1.2rem}html.pasar .layar{font-size:.8rem;width:7rem;padding:.3rem}
+ html.pasar .meja .dompet{font-size:.85rem;line-height:1.2;padding:.1rem .6rem}html.pasar .meja .tugas{font-size:.95rem}html.pasar .meja [data-uang]{font-size:.7rem}
+ html.pasar .meja input{width:7rem}}
+@media(orientation:portrait){html.pasar .meja .baris:has([data-uang]){grid-template-columns:repeat(3,minmax(0,1fr))}html.pasar .layar{width:8.2rem}html.pasar .layar b{font-size:1.3rem}
+ html.pasar .meja [data-uang]{font-size:.85rem}}

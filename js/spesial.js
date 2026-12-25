@@ -35,13 +35,13 @@ function gambarPP(){
  }
  app.innerHTML=`<div class="pp"><div class="pp-atas"><button id="pp-rumah" aria-label="Halaman awal">🏠</button><div class="papan">Pasar Pintar<small>Penjual &amp; Pembeli</small></div><b class="bintang">⭐ ${pp.bintang}</b></div>
  <div class="mode">Mode ${jual?"Penjual":"Pembeli"} · Misi ${pp.no+1}/5 · Skor ${pp.skor}</div>
- <div class="pp-isi"><div>${adegan}</div><div class="meja">${panel}<p class="umpan ${pp.beres?"ya":pp.pesan?"tidak":""}" aria-live="polite">${pp.pesan}</p><button class="hijau" id="pp-cek">${pp.beres?(pp.no<4?"Misi berikutnya ➜":"Lihat hasil 🏆"):tombol}</button></div></div></div>`;
+ <div class="pp-isi"><div>${adegan}</div><div class="meja"><div class="muat">${panel}<p class="umpan ${pp.beres?"ya":pp.pesan?"tidak":""}" aria-live="polite">${pp.pesan}</p><button class="hijau" id="pp-cek">${pp.beres?(pp.no<4?"Misi berikutnya ➜":"Lihat hasil 🏆"):tombol}</button></div></div></div></div>`;
  const j=$("#pj");if(j){j.value=pp.ketik;j.oninput=()=>pp.ketik=j.value}
  const klik=(sel,f)=>app.querySelectorAll(sel).forEach(e=>e.onclick=()=>{if(pp.beres)return;f(e);bunyi(500);gambarPP()});
  klik("[data-uang]",e=>pp.uang[e.dataset.uang]=(pp.uang[e.dataset.uang]||0)+1);
  klik("[data-balik]",e=>{if(!--pp.uang[e.dataset.balik])delete pp.uang[e.dataset.balik]});
  klik("[data-keluar]",e=>{if(!--pp.cart[e.dataset.keluar])delete pp.cart[e.dataset.keluar]});
- app.querySelectorAll("[data-ambil]").forEach(e=>e.onclick=()=>{if(pp.beres)return;const i=e.dataset.ambil,asal=e.getBoundingClientRect();pp.cart[i]=(pp.cart[i]||0)+1;bunyi(500);gambarPP();terbang(asal,$(`[data-keluar="${i}"]`))});
+ app.querySelectorAll("[data-ambil]").forEach(e=>e.onclick=()=>{if(pp.beres)return;const i=e.dataset.ambil,asal=e.getBoundingClientRect();pp.cart[i]=(pp.cart[i]||0)+1;bunyi(500);gambarPP();pasLayar();terbang(asal,$(`[data-keluar="${i}"]`))});
  $("#pp-rumah").onclick=()=>beranda();$("#pp-cek").onclick=periksaPP}
 function periksaPP(){
  if(pp.beres){if(++pp.no<5)awalMisi();else hasilPP();return}
