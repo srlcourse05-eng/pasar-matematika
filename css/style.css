@@ -122,3 +122,5 @@ html.pasar .meja .baris>.art{height:2rem}
  html.pasar .meja input{width:7rem}}
 @media(orientation:portrait){html.pasar .meja .baris:has([data-uang]){grid-template-columns:repeat(3,minmax(0,1fr))}html.pasar .layar{width:8.2rem}html.pasar .layar b{font-size:1.3rem}
  html.pasar .meja [data-uang]{font-size:.85rem}}
+header nav{display:flex;gap:.3em}
+@media(max-width:600px){header{font-size:12px}header button{padding:.2em .45em}header .brand b{display:none}}
