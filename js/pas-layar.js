@@ -1,11 +1,14 @@
-// Saat bermain, seluruh tampilan diskalakan agar muat dalam satu layar
+// Cari ukuran huruf terbesar yang masih muat satu layar; semua ukuran memakai rem
 function pasLayar(){
- const main=document.getElementById("app"),bermain=!!main.querySelector(".pp,.isi");
- document.documentElement.classList.toggle("main-game",bermain);main.style.zoom="";if(!bermain)return;
- scrollTo(0,0);const sisa=innerHeight-main.getBoundingClientRect().top-2;let z=1;
- for(let i=0;i<6;i++){const h=main.getBoundingClientRect().height;if(h<=sisa&&(h>sisa*.95||z>=1.3))break;z=Math.min(1.3,z*(h>sisa?sisa/h*.98:Math.min(1.08,sisa/h)));main.style.zoom=z}
- for(let i=0;i<8&&main.getBoundingClientRect().height>sisa;i++)main.style.zoom=z*=.95}
+ const akar=document.documentElement,main=document.getElementById("app");
+ akar.classList.toggle("main-game",!!main.querySelector(".pp,.isi"));
+ main.classList.toggle("depan",!!main.querySelector(".spesial"));
+ akar.classList.add("ukur");
+ let bawah=9,atas=Math.max(12,Math.min(innerHeight/24,innerWidth/21,60));
+ for(let i=0;i<9;i++){const x=(bawah+atas)/2;akar.style.fontSize=x+"px";
+  if(akar.scrollHeight<=innerHeight&&document.body.scrollWidth<=innerWidth&&akar.scrollWidth<=innerWidth)bawah=x;else atas=x}
+ akar.style.fontSize=bawah+"px";akar.classList.remove("ukur")}
 new MutationObserver(pasLayar).observe(document.getElementById("app"),{childList:true,subtree:true});
 addEventListener("resize",()=>{if(document.activeElement?.tagName!=="INPUT")pasLayar()});
 document.addEventListener("focusout",()=>setTimeout(pasLayar,300));
-pasLayar();
+addEventListener("load",pasLayar);pasLayar();
