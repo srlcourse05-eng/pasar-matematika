@@ -53,6 +53,6 @@ const TOPIK={
 // 10 misi: level naik, tanpa soal kembar; misi dari Google Sheets didahulukan
 function susunSesi(kelas,materi,bank){const nama=Object.keys(TOPIK[kelas]),ada=new Set(),hasil=bank.filter(m=>!materi||m[0]===materi).sort(()=>Math.random()-.5).slice(0,materi?10:0);
  hasil.forEach(m=>ada.add(JSON.stringify(m.slice(2,m[2]==="isian"?4:undefined))));
- for(let i=0;hasil.length<10&&i<2000;i++){const n=hasil.length,L=n<3?1:n<7?2:3,t=materi||nama[n%nama.length],d=TOPIK[kelas][t](L),k=JSON.stringify(d.slice(0,d[0]==="isian"?2:undefined));
+ for(let i=0;hasil.length<10&&i<2000;i++){const n=hasil.length,L=n<3?1:n<7?2:3,t=materi||nama[n%nama.length],d=TOPIK[kelas][t](L),k=JSON.stringify(d[0]==="pilih"?[d[1],[...d[2]].sort()]:d.slice(0,d[0]==="isian"?2:undefined));
   if(!ada.has(k)){ada.add(k);hasil.push([t,L,...d])}}
  return hasil.sort((a,b)=>a[1]-b[1])}

@@ -32,3 +32,9 @@ h2,.isi p{text-align:center}
 @media(min-width:900px) and (orientation:landscape){.isi:has(>.zona){display:grid;grid-template-columns:1fr 1fr;gap:1rem}.isi>:not(.rak,.zona){grid-column:1/-1}}
 @media(max-width:600px){main{padding:.5rem}.kartu{padding:.7rem}.rak{display:grid;grid-template-columns:repeat(3,1fr)}.barang{min-width:0;padding:.3rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* latar pasar */
+body{background:#8fd3ff}body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(../assets/images/bg-lanskap.jpg) center/cover}
+@media(orientation:portrait){body::before{background-image:url(../assets/images/bg-potret.jpg)}}
+.kartu{background:#fffffff0}.hero{background:#ffffffe0}footer{width:fit-content;margin:.5rem auto;padding:.4rem 1rem;background:#ffffffe6;border-radius:2rem}
+progress+.baris{background:#ffffffe6;border-radius:2rem;padding:.3rem}
+.opsi{display:grid;gap:.7rem;margin:.8rem 0}.opsi button{text-align:left;padding:.7rem 1rem}

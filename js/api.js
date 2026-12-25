@@ -1,4 +1,4 @@
-const GAS_URL=""; // tempel URL Web App GAS (…/exec) di sini
+const GAS_URL="https://script.google.com/macros/s/AKfycbye0eo8X71G8P9haMjuycbHNcwU2C-GRnGdtYssHiiYIvS4Yps99OZvuC8X7bn8zb79/exec"; // tempel URL Web App GAS (…/exec) di sini
 function jsonp(params){return new Promise((ok,gagal)=>{
  if(!GAS_URL)return gagal();
  const cb="cb_"+Date.now()+Math.floor(Math.random()*1000),s=document.createElement("script");

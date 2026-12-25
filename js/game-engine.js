@@ -14,6 +14,9 @@ const rakBarang=()=>rak(BARANG.map(b=>[b[0],`${art(b[0])}${b[1]}<small>${rp(b[3]
 const keranjang=s=>Object.entries(s).map(([id,q])=>`<button data-hapus="${id}">${art(id)} × ${q} ➖</button>`).join("")||"Seret atau ketuk barang ke sini";
 
 const ARENA={
+ pilih:{judul:"Analisis Pembeli Cerdas",teks:d=>esc(d[0]),info:d=>esc(d[3]),hint:"Hitung setiap pilihan dulu, baru bandingkan. Waspadai jebakan!",
+  lihat:(d,s)=>`<div class="opsi">${d[1].map((o,i)=>`<button data-pilih="${i}" class="${s.p===i?"on":""}">${"ABCD"[i]}. ${esc(o)}</button>`).join("")}</div>${d[4]?`<div class="baris">${input("j",esc(d[4]))}</div>`:""}`,
+  cek:(d,s,v)=>s.p===d[2]&&(!d[4]||(v.j!==""&&angka(v.j)===d[5]))},
  isian:{judul:"Pojok Hitung",teks:d=>esc(d[0]).replace(/\[(\w+)\]/g,(_,i)=>art(i)),info:d=>esc(d[2]),hint:"Baca lagi: apa yang diketahui dan ditanyakan?",
   lihat:()=>`<div class="baris">${input("j","Jawaban")}</div><div class="baris">${[..."1234567890,/"].map(c=>`<button data-ketik="${c}">${c}</button>`).join("")}<button data-ketik="x">⌫</button></div>`,
   cek:(d,s,v)=>typeof d[1]==="string"?(([x,y],[m,n])=>y>0&&x*n===m*y)(v.j.split("/"),d[1].split("/")):v.j!==""&&angka(v.j)===d[1]},
