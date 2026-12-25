@@ -8,6 +8,8 @@
 
 Guru mengubah misi di sheet `Misi`: yang dipakai game adalah **DataJSON** `[materi, level, arena, data…]` dan kolom Aktif. Kolom lain hanya keterangan. Harga dan berat diubah di sheet `Barang`; setelah mengubah harga, sesuaikan angka pada misi `nota`, dan pastikan berat pesanan `timbang` tetap kelipatan berat satu buah.
 
+Setiap topik otomatis berisi 10 misi. Misi aktif di sheet didahulukan bila nama materinya sama dengan topik, sisanya dibuat oleh game. "Semua materi" selalu dibuat oleh game.
+
 ## B. GitHub Pages
 1. Pasang Git (git-scm.com) dan buat repository **Public** kosong (tanpa README) bernama `pasar-matematika`.
 2. Buka terminal **di folder yang langsung berisi `index.html`**. Pastikan `dir` / `ls` menampilkannya.
@@ -24,7 +26,8 @@ Saat diminta password, pakai Personal Access Token (scope `repo`).
 4. Buka `https://USERNAME.github.io/pasar-matematika/`.
 
 ## C. Cara menguji
-- Kelas 1–6 menampilkan materi berbeda; "Semua materi" berisi 10 misi.
+- Kelas 1–6 menampilkan materi berbeda; setiap topik dan "Semua materi" berisi 10 misi.
+- Uji di HP, PC, dan IFP (mode landscape, sentuh).
 - Coba seret dan ketuk, hapus, Undo, Ulangi, Petunjuk, suara, layar penuh, di HP dan laptop.
 - Jawab benar langsung (100), salah lalu benar (80), pakai petunjuk (60).
 - Buka URL `/exec?action=misi&kelas=1`: harus tampil data JSON.
